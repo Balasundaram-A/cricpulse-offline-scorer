@@ -7,13 +7,13 @@ const config: Config = {
     extend: {
       colors: {
         emeraldDeep: {
-          50: '#ecfbf3',
-          100: '#d1f5e1',
-          500: '#0d8a55',
-          600: '#0a6f45',
-          700: '#085938',
-          800: '#06472d',
-          900: '#043320',
+          50: '#eef4ff',
+          100: '#dbeafe',
+          500: '#2563eb',
+          600: '#1d4ed8',
+          700: '#1e3a8a',
+          800: '#0f2557',
+          900: '#091538',
         },
         navyDark: {
           700: '#1b263b',
@@ -26,7 +26,7 @@ const config: Config = {
           500: '#84cc16',
         },
         surface: {
-          light: '#f6f8f7',
+          light: '#f4f7fb',
           card: '#ffffff',
           dark: '#0f1419',
           darkCard: '#171f26',
@@ -39,7 +39,7 @@ const config: Config = {
       },
       boxShadow: {
         card: '0 2px 12px -2px rgba(11, 18, 32, 0.06), 0 1px 3px 0 rgba(11, 18, 32, 0.04)',
-        elevated: '0 10px 30px -6px rgba(6, 71, 45, 0.16)',
+        elevated: '0 10px 30px -6px rgba(15, 37, 87, 0.24)',
       },
     },
   },
