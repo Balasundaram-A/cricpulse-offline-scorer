@@ -192,7 +192,7 @@ export function MatchSummaryScreen({ matchId }: { matchId: string }) {
               key={s.inningsId}
               innings={s}
               teamShortName={s.battingSide === 'A' ? teamA.shortNameSnapshot : teamB.shortNameSnapshot}
-              color={s.battingSide === 'A' ? '#0d8a55' : '#1b263b'}
+              color={s.battingSide === 'A' ? '#2563eb' : '#1b263b'}
             />
           ))}
       </div>

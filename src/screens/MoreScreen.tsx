@@ -38,11 +38,11 @@ export function MoreScreen() {
     <div className="pb-24">
       <TopBar title="More & Tools" subtitle="Offline Storage & Peer Sync" />
       <div className="mx-auto max-w-lg p-4 space-y-3">
-        <Card className="p-4 bg-gradient-to-r from-emeraldDeep-900 to-navyDark-900 text-white border-0 flex items-center gap-3">
+        <Card className="p-4 bg-gradient-to-r from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-900 text-white border-0 flex items-center gap-3">
           <ShieldCheck className="w-8 h-8 text-limeAccent-400 shrink-0" />
           <div className="min-w-0">
             <h2 className="font-extrabold text-sm">100% Local-First Architecture</h2>
-            <p className="text-[11px] text-emerald-100/80 truncate">
+            <p className="text-[11px] text-sky-100/80 truncate">
               Device: {settings?.deviceName ?? 'Scorer'} • ID: {settings?.deviceId.slice(0, 8)}...
             </p>
           </div>
@@ -63,6 +63,10 @@ export function MoreScreen() {
             </Card>
           );
         })}
+
+        <p className="pt-4 text-center text-xs font-bold text-slate-400 dark:text-slate-500">
+          CricPulse Offline Scorer v1.0 • Developed by Bala
+        </p>
       </div>
     </div>
   );

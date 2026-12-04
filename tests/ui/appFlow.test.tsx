@@ -251,5 +251,43 @@ describe('Phase 7 UI Flow & End-to-End Scoring Verification', () => {
       expect(screen.getByText('Match Three')).toBeInTheDocument();
     });
   }, 25000);
+
+  it('allows clearing Custom Overs completely and blocks advancing while empty, plus displays Developed by Bala', async () => {
+    await useTeamStore.getState().loadTeams();
+    await usePlayerStore.getState().loadPlayers();
+    await useMatchStore.getState().loadMatches();
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Developed by Bala/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Start New Match/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/New Match Wizard/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'CUSTOM' }));
+    const oversInput = screen.getByLabelText(/Custom Overs per Innings/i) as HTMLInputElement;
+    expect(oversInput.value).toBe('12');
+
+    // Clear input completely -> stays empty (does NOT snap back to 1) and disables Next button
+    fireEvent.change(oversInput, { target: { value: '' } });
+    expect(oversInput.value).toBe('');
+    expect(screen.getByText(/Enter a valid number of overs/i)).toBeInTheDocument();
+    const nextBtn = screen.getByRole('button', { name: /Select Teams & Squads/i });
+    expect(nextBtn).toBeDisabled();
+
+    // Enter valid overs -> enables Next button and advances to Step 2
+    fireEvent.change(oversInput, { target: { value: '15' } });
+    expect(oversInput.value).toBe('15');
+    expect(nextBtn).not.toBeDisabled();
+    fireEvent.click(nextBtn);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Step 2 of 3/i)).toBeInTheDocument();
+    });
+  }, 20000);
 });
 

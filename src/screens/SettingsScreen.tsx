@@ -111,6 +111,13 @@ export function SettingsScreen() {
             </p>
           </div>
         </Card>
+
+        <Card className="p-4 text-center space-y-1">
+          <p className="text-xs font-extrabold text-emeraldDeep-800 dark:text-limeAccent-400">
+            CricPulse Offline Cricket Scorer
+          </p>
+          <p className="text-[11px] font-semibold text-slate-500">Developed by Bala</p>
+        </Card>
       </div>
     </div>
   );

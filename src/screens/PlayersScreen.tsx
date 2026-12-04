@@ -89,7 +89,7 @@ export function PlayersScreen() {
                 <Avatar
                   name={p.fullName}
                   image={p.profileImage}
-                  color={p.teams[0]?.color ?? '#06472d'}
+                  color={p.teams[0]?.color ?? '#0f2557'}
                   size="md"
                 />
                 <div className="flex-1 min-w-0">

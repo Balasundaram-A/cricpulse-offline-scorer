@@ -31,7 +31,7 @@ export async function generatePairingQrDataUrl(payload: QrPairingPayload): Promi
     width: 320,
     margin: 2,
     color: {
-      dark: '#06472d',
+      dark: '#0f2557',
       light: '#ffffff',
     },
   });

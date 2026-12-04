@@ -53,7 +53,7 @@ export function PlayerProfileScreen({ playerId }: { playerId: string }) {
           <Avatar
             name={player.fullName}
             image={player.profileImage}
-            color={player.teams[0]?.color ?? '#06472d'}
+            color={player.teams[0]?.color ?? '#0f2557'}
             size="xl"
           />
           <div className="min-w-0 space-y-1">

@@ -4,7 +4,7 @@ import { Card } from '../ui/Primitives';
 export function ManhattanChart({
   innings,
   teamShortName,
-  color = '#0d8a55',
+  color = '#2563eb',
 }: {
   innings: InningsState;
   teamShortName: string;
@@ -86,7 +86,7 @@ export function WormChart({
   const padT = 16;
   const padB = 22;
 
-  const colors = ['#0d8a55', '#a3e635', '#38bdf8', '#f59e0b'];
+  const colors = ['#2563eb', '#a3e635', '#38bdf8', '#f59e0b'];
 
   const xFor = (ovCount: number) => padL + (ovCount / maxOvers) * (width - padL - padR);
   const yFor = (runs: number) => height - padB - (runs / maxRuns) * (height - padT - padB);

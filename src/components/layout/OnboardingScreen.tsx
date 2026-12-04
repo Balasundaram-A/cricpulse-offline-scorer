@@ -51,7 +51,7 @@ export function OnboardingScreen({ onFinish }: { onFinish: () => Promise<void> }
   };
 
   return (
-    <div className="fixed inset-0 z-40 bg-gradient-to-b from-navyDark-950 via-navyDark-900 to-emeraldDeep-900 text-white flex flex-col justify-between p-6 safe-top safe-bottom">
+    <div className="fixed inset-0 z-40 bg-gradient-to-br from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-950 text-white flex flex-col justify-between p-6 safe-top safe-bottom">
       <div className="flex items-center justify-between">
         <span className="text-sm font-black tracking-wider uppercase text-limeAccent-400">CricPulse</span>
         <button

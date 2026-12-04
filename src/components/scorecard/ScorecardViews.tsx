@@ -69,10 +69,10 @@ export function BattingScorecardView({
           </span>
         </div>
 
-        <div className="px-3.5 py-3 bg-emeraldDeep-900 text-white flex items-center justify-between">
+        <div className="px-3.5 py-3 bg-gradient-to-r from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-900 text-white flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-200">Total</span>
-            <p className="text-[11px] text-emerald-100/80">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-200">Total</span>
+            <p className="text-[11px] text-sky-100/80">
               {innings.oversDisplay} Overs • RR {innings.currentRunRate.toFixed(2)}
             </p>
           </div>

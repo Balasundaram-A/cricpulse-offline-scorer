@@ -22,7 +22,7 @@ const STARTER_TEAMS: Array<{
   {
     name: 'Emerald Strikers',
     shortName: 'EMS',
-    color: '#06472d',
+    color: '#0f2557',
     homeGround: 'Central Turf Oval',
     description: 'Aggressive T20 club outfit built around powerplay hitting and death bowling.',
     players: [

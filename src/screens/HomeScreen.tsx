@@ -73,7 +73,7 @@ export function HomeScreen() {
             playerId: p.playerId,
             fullName: p.fullNameSnapshot,
             role: p.playingRoleSnapshot,
-            color: teamColorMap.get(p.side) ?? '#06472d',
+            color: teamColorMap.get(p.side) ?? '#0f2557',
           });
         }
         if (list.length >= 6) return list;
@@ -84,7 +84,7 @@ export function HomeScreen() {
         playerId: p.id,
         fullName: p.fullName,
         role: p.playingRole,
-        color: p.teams[0]?.color ?? '#06472d',
+        color: p.teams[0]?.color ?? '#0f2557',
       }));
     }
     return list;
@@ -93,7 +93,7 @@ export function HomeScreen() {
   return (
     <div className="pb-24">
       {/* Welcome Hero Header */}
-      <div className="bg-gradient-to-br from-emeraldDeep-900 via-emeraldDeep-800 to-navyDark-950 text-white px-4 pt-6 pb-7 rounded-b-[2rem] shadow-elevated safe-top">
+      <div className="bg-gradient-to-br from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-950 text-white px-4 pt-6 pb-7 rounded-b-[2rem] shadow-elevated safe-top">
         <div className="mx-auto max-w-lg space-y-5">
           <div className="flex items-center justify-between">
             <div>
@@ -353,6 +353,10 @@ export function HomeScreen() {
             <ChevronRight className="w-4 h-4 text-slate-400" />
           </Card>
         )}
+
+        <p className="pt-2 text-center text-[11px] font-bold text-slate-400 dark:text-slate-500">
+          CricPulse Offline Scorer • Developed by Bala
+        </p>
       </div>
     </div>
   );

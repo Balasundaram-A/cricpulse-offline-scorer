@@ -34,7 +34,8 @@ export function MatchWizardScreen() {
   const [matchDate, setMatchDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [venue, setVenue] = useState('Central Turf Ground');
   const [format, setFormat] = useState<MatchFormat>('T20');
-  const [customOvers, setCustomOvers] = useState(12);
+  const [customOversInput, setCustomOversInput] = useState('12');
+  const [customOversError, setCustomOversError] = useState<string | null>(null);
   const [ballType, setBallType] = useState<BallType>('leather_white');
   const [matchType, setMatchType] = useState<MatchType>('friendly');
 
@@ -81,10 +82,31 @@ export function MatchWizardScreen() {
     }
   };
 
-  const applyFormatPreset = (nextFormat: MatchFormat, nextCustomOvers = customOvers) => {
+  const parsedCustomOvers = Number.parseInt(customOversInput.trim(), 10);
+  const isCustomOversValid =
+    customOversInput.trim() !== '' &&
+    /^\d+$/.test(customOversInput.trim()) &&
+    parsedCustomOvers >= 1 &&
+    parsedCustomOvers <= 200;
+
+  const applyFormatPreset = (
+    nextFormat: MatchFormat,
+    nextCustomOvers = isCustomOversValid ? parsedCustomOvers : 12
+  ) => {
     setFormat(nextFormat);
+    setCustomOversError(null);
     const count = Math.max(2, Math.min(playingAIds.length || 11, playingBIds.length || 11));
     setRules(createRulesPreset(nextFormat, count, nextCustomOvers));
+  };
+
+  const handleStep1Next = () => {
+    if (format === 'CUSTOM' && !isCustomOversValid) {
+      setCustomOversError('Please enter custom overs (1–200)');
+      showToast('Enter custom overs before continuing');
+      return;
+    }
+    setCustomOversError(null);
+    setStep(2);
   };
 
   const togglePlaying = (side: 'A' | 'B', playerId: string) => {
@@ -274,21 +296,36 @@ export function MatchWizardScreen() {
               </div>
               {format === 'CUSTOM' && (
                 <Input
-                  label="Custom Overs per Innings"
-                  type="number"
-                  min={1}
-                  max={200}
-                  value={customOvers}
+                  label="Custom Overs per Innings *"
+                  type="text"
+                  inputMode="numeric"
+                  placeholder="Enter overs (e.g. 8, 12, 15)"
+                  value={customOversInput}
+                  error={
+                    customOversError ??
+                    (customOversInput.trim() === '' ? 'Custom overs is required to proceed' : undefined)
+                  }
                   onChange={(e) => {
-                    const val = Math.max(1, Number.parseInt(e.target.value || '1', 10));
-                    setCustomOvers(val);
-                    applyFormatPreset('CUSTOM', val);
+                    const cleaned = e.target.value.replace(/[^0-9]/g, '');
+                    setCustomOversInput(cleaned);
+                    const n = Number.parseInt(cleaned, 10);
+                    if (cleaned !== '' && !Number.isNaN(n) && n >= 1 && n <= 200) {
+                      setCustomOversError(null);
+                      applyFormatPreset('CUSTOM', n);
+                    } else {
+                      setCustomOversError('Enter a valid number of overs (1–200)');
+                    }
                   }}
                 />
               )}
             </Card>
 
-            <Button size="xl" className="w-full" onClick={() => setStep(2)}>
+            <Button
+              size="xl"
+              className="w-full"
+              disabled={format === 'CUSTOM' && !isCustomOversValid}
+              onClick={handleStep1Next}
+            >
               Select Teams & Squads <ChevronRight className="w-5 h-5" />
             </Button>
           </div>

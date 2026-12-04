@@ -272,7 +272,7 @@ export function LiveScoringScreen({ matchId }: { matchId: string }) {
             </div>
           )}
 
-          <div className="rounded-3xl bg-gradient-to-br from-navyDark-950 via-navyDark-900 to-emeraldDeep-900 text-white p-4 shadow-elevated relative overflow-hidden">
+          <div className="rounded-3xl bg-gradient-to-br from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-950 text-white p-4 shadow-elevated relative overflow-hidden">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
@@ -287,7 +287,7 @@ export function LiveScoringScreen({ matchId }: { matchId: string }) {
                   </span>
                 </div>
                 <div className="flex items-baseline gap-2.5 mt-1.5">
-                  <span className="text-sm font-extrabold tracking-wide text-emerald-200">
+                  <span className="text-sm font-extrabold tracking-wide text-sky-200">
                     {battingTeam.shortNameSnapshot}
                   </span>
                   <span className="text-4xl font-black tracking-tight tabular-nums font-display">
@@ -303,7 +303,7 @@ export function LiveScoringScreen({ matchId }: { matchId: string }) {
               <div className="text-right space-y-1">
                 {activeInnings.target !== null && (
                   <div className="px-2.5 py-1 rounded-xl bg-white/10 backdrop-blur-xs">
-                    <div className="text-[10px] uppercase tracking-wider text-emerald-200 font-bold">Target</div>
+                    <div className="text-[10px] uppercase tracking-wider text-sky-200 font-bold">Target</div>
                     <div className="text-base font-black tabular-nums">{activeInnings.target}</div>
                   </div>
                 )}
@@ -450,11 +450,11 @@ export function LiveScoringScreen({ matchId }: { matchId: string }) {
 
         {/* Status Banner when Innings or Match Ends */}
         {matchResult?.isDecided ? (
-          <Card className="p-4 bg-emeraldDeep-900 text-white space-y-3 text-center">
+          <Card className="p-4 bg-gradient-to-br from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-950 text-white space-y-3 text-center">
             <Trophy className="w-8 h-8 text-limeAccent-400 mx-auto" />
             <div>
               <h3 className="text-lg font-black">{matchResult.summaryText}</h3>
-              <p className="text-xs text-emerald-200 mt-0.5">Match Completed</p>
+              <p className="text-xs text-sky-200 mt-0.5">Match Completed</p>
             </div>
             <div className="flex gap-2">
               <Button
@@ -492,7 +492,7 @@ export function LiveScoringScreen({ matchId }: { matchId: string }) {
             </div>
           </Card>
         ) : isInningsFinished ? (
-          <Card className="p-4 bg-emeraldDeep-800 text-white space-y-3 text-center">
+          <Card className="p-4 bg-gradient-to-br from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-950 text-white space-y-3 text-center">
             <h3 className="text-base font-black">
               Innings {activeInnings.inningsNumber} Complete ({activeInnings.totalRuns}/{activeInnings.wickets})
             </h3>

@@ -5,7 +5,7 @@ import { useTeamStore } from '../store/useTeamStore';
 import { useAppStore } from '../store/useAppStore';
 
 const TEAM_COLORS = [
-  '#06472d',
+  '#0f2557',
   '#0b1220',
   '#1d4ed8',
   '#b91c1c',

@@ -40,7 +40,7 @@ export function Button({
   size?: ButtonSize;
 }) {
   const variants: Record<ButtonVariant, string> = {
-    primary: 'bg-emeraldDeep-800 hover:bg-emeraldDeep-700 text-white shadow-sm',
+    primary: 'bg-gradient-to-r from-emeraldDeep-700 via-emeraldDeep-800 to-navyDark-900 hover:from-emeraldDeep-600 hover:to-navyDark-800 text-white shadow-sm',
     secondary: 'bg-navyDark-900 hover:bg-navyDark-800 text-white dark:bg-slate-700 dark:hover:bg-slate-600',
     accent: 'bg-limeAccent-400 hover:bg-limeAccent-500 text-navyDark-950 font-bold shadow-sm',
     danger: 'bg-rose-600 hover:bg-rose-700 text-white',
@@ -79,7 +79,7 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    emerald: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+    emerald: 'bg-blue-100 text-blue-900 dark:bg-blue-950/60 dark:text-sky-300',
     lime: 'bg-lime-200 text-navyDark-950 dark:bg-limeAccent-400/20 dark:text-limeAccent-400',
     navy: 'bg-navyDark-900 text-white dark:bg-slate-800 dark:text-slate-100',
     amber: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
@@ -99,7 +99,7 @@ export function Badge({
 export function Avatar({
   name,
   image,
-  color = '#06472d',
+  color = '#0f2557',
   size = 'md',
 }: {
   name: string;

@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchAutoHide: true,
       launchShowDuration: 800,
-      backgroundColor: '#06472d',
+      backgroundColor: '#091538',
       showSpinner: false,
     },
     CapacitorSQLite: {
